@@ -9,4 +9,44 @@ last_reviewed:
 
 # Workload
 
-TODO: Gateway가 평가하는 업무 단위와 actor_scope, purpose, processing_phase 관계를 정리합니다.
+Workload는 Gateway가 정책 적용성과 데이터 처리를 판단하는 업무 단위입니다. 단순히 "AI 상담"이나 "SaaS 업로드"처럼 기능 이름으로만 정의하지 않고, 업무 목적과 처리 맥락을 함께 고정합니다.
+
+## Core Model
+
+Workload Profile은 최소한 다음 정보를 포함합니다.
+
+- `workload_id`
+- `actor_scope`
+- `purpose`
+- `processing_phase`
+- `channel`
+- `data_classes`
+- `required_utility`
+- `provider_or_network_profile`
+- `failure_mode`
+- `review_trigger`
+
+## Processing Phase
+
+같은 데이터라도 처리 단계에 따라 판단이 달라집니다.
+
+- `training`: 모델 학습
+- `evaluation`: 모델·Detector·Transform 평가
+- `inference`: 실시간 또는 준실시간 요청 처리
+- `settlement`: Digital Asset 정산·대사
+- `audit`: 사후 추적과 증빙
+
+## Channel
+
+초기 문서는 두 채널을 우선 구분합니다.
+
+- `AI_SAAS`: 외부 GenAI API, 업무지원 SaaS, RAG, AICC
+- `DIGITAL_ASSET`: DLT Node, RPC, 예금토큰, Stablecoin, Custody, Travel Rule
+
+## Failure / Hold Conditions
+
+- 업무 목적이 모호한 경우
+- 외부 대상 Provider 또는 Network Profile이 없는 경우
+- 필요 Utility와 금지 데이터가 분리되지 않은 경우
+- 실험 결과를 다른 업무로 일반화하면서 Delta Test가 없는 경우
+- 승인 범위와 Runtime 적용 범위가 일치하지 않는 경우

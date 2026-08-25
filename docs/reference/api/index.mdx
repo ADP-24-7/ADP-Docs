@@ -9,4 +9,23 @@ last_reviewed:
 
 # API
 
-TODO: 존재하지 않는 API를 임의로 작성하지 않습니다. ADP-BE Contract 확정 후 공개 가능한 Endpoint만 정리합니다.
+이 문서는 공개 가능한 API Contract가 확정된 뒤 상세 Endpoint를 제공합니다. 현재는 Notion 설계에서 정의된 후보 API만 Reference 후보로 기록합니다.
+
+## Candidate Core APIs
+
+```text
+POST /v1/decisions/evaluate
+POST /v1/egress/ai/execute
+POST /v1/egress/saas/execute
+POST /v1/interop/digital-asset/execute
+POST /v1/tokens/remap
+POST /v1/evaluations/replay
+POST /v1/policies/{policy_id}/shadow
+POST /v1/policies/{policy_id}/activate
+POST /v1/policies/{policy_id}/rollback
+GET  /v1/decisions/{decision_id}
+```
+
+## Publication Rule
+
+Endpoint Request / Response Schema는 ADP-BE 구현과 Review가 끝난 뒤 공개합니다. 존재하지 않는 필드나 동작을 문서에서 먼저 확정하지 않습니다.

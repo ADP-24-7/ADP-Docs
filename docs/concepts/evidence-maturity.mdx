@@ -9,4 +9,34 @@ last_reviewed:
 
 # Evidence Maturity
 
-TODO: Evidence의 성숙도, 검토 상태, 적용 가능 범위를 정리합니다.
+Evidence Maturity는 특정 근거로 어떤 수준의 주장을 할 수 있는지 제한하는 모델입니다. 낮은 성숙도의 Evidence를 높은 수준의 운영 근거처럼 사용하지 않는 것이 핵심입니다.
+
+## Levels
+
+| Level | Evidence | 허용되는 주장 |
+| --- | --- | --- |
+| E0 Design | 문헌, 정책, Schema, 가설 설계 | 분석·구현 계획 |
+| E1 Public Observation | 공개 정책, 샌드박스, 공시 관측 | 공개 범위의 추세와 연관성 |
+| E2 Controlled Benchmark | 공개·합성 Dataset 재현 실험 | 해당 Benchmark 조건의 성능 |
+| E3 Resilience Lab | Adversarial, Failure, Replay 실험 | 통제된 Lab의 강건성 |
+| E4 Shadow | 승인된 실분포 Replay, 비집행 Shadow | 해당 기관·업무의 제한적 운영 적합성 |
+| E5 Limited Pilot | 기관 승인 Pilot | 승인 Scope의 실제 적용 결과 |
+| E6 Production | 운영 승인과 지속 모니터링 | 승인된 운영 범위 |
+
+## Constraints
+
+- E2 결과를 금융회사 전체 Production 성능으로 일반화하지 않습니다.
+- E4 Shadow 결과는 비집행 검증이며 운영 허용을 자동으로 의미하지 않습니다.
+- E5 Pilot은 Production 적합성의 증명이 아니라 제한된 승인 범위의 관측입니다.
+
+## Related Metadata
+
+각 Evidence는 다음 정보를 함께 가져야 합니다.
+
+- `source_id`
+- `authority_tier`
+- `evidence_status`
+- `valid_from`
+- `review_by`
+- `claim_scope`
+- `prohibited_inference`

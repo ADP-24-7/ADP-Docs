@@ -9,4 +9,29 @@ last_reviewed:
 
 # External Egress
 
-TODO: AI, SaaS, Digital Asset 외부 전송 전 검사와 차단 조건을 정리합니다.
+External Egress는 Gateway 밖으로 데이터가 이동하기 전 마지막 통제 지점입니다.
+
+## Egress Checks
+
+- Policy Applicability
+- Data Classification
+- Provider / Network Profile
+- Transform 적용 여부
+- Protocol Required Field 여부
+- Destination Allowlist
+- TLS / DNS 검증
+- Timeout / Retry Budget
+- Audit Event 준비 상태
+
+## Fail-Closed Conditions
+
+- Secret 또는 Private Key 탐지
+- Policy Snapshot 로딩 실패
+- Vault 또는 Audit Critical Failure
+- Provider Profile 만료
+- 국외 이전 또는 Retention 조건 미확인
+- 온체인 Payload에 개인정보 포함
+
+## Channel Notes
+
+AI/SaaS는 Provider 조건과 Retention이 중요하고, Digital Asset은 On-chain 영구성과 Off-chain Routing 분리가 중요합니다.

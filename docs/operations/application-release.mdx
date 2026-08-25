@@ -9,4 +9,24 @@ last_reviewed:
 
 # Application Release
 
-TODO: 코드, 이미지, Migration, Smoke Test 등 Application Release 증빙을 정리합니다.
+Application Release는 코드와 인프라 실행 단위를 배포하는 과정입니다. Policy Release와 분리해 추적합니다.
+
+## Flow
+
+1. Pull Request에서 Unit, Contract, Integration Test 실행
+2. Dependency, Secret, Container Scan
+3. Image Digest 고정
+4. Dev 또는 Stage 배포
+5. DB Migration과 Smoke Test
+6. Failure Drill과 Rollback 검증
+
+## Release Evidence
+
+- Git SHA
+- Image Digest
+- Migration Version
+- Test Result
+- Security Scan Result
+- Deployment Time
+- Smoke Test Result
+- Rollback Record

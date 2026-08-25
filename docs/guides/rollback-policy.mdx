@@ -9,4 +9,27 @@ last_reviewed:
 
 # Rollback Policy
 
-TODO: Critical Failure 발생 시 Policy Snapshot Rollback 절차와 증빙 항목을 정리합니다.
+## Goal
+
+Critical Failure가 발생했을 때 이전 검증 Policy Snapshot으로 복귀하고, 영향 범위와 감사 증빙을 남깁니다.
+
+## Rollback Triggers
+
+- Evidence 만료 또는 변경
+- Provider / Model / Network Profile 변경
+- Critical Test 실패
+- Leakage 또는 Raw Egress 발생
+- Audit Gap 발생
+- 급격한 Drift 또는 Review Queue 폭증
+
+## Steps
+
+1. 영향받는 Policy Version과 Workload를 식별합니다.
+2. 현재 Snapshot을 `REVIEW` 또는 `ROLLBACK` 상태로 전환합니다.
+3. 이전 검증 Snapshot을 적용합니다.
+4. Decision Diff와 Egress 영향을 확인합니다.
+5. Incident Timeline과 Evidence Packet을 남깁니다.
+
+## Expected Result
+
+Rollback은 조용한 설정 변경이 아니라 운영 사건입니다. 모든 변경은 Policy Version, Artifact Digest, 승인자, 적용 시각과 함께 감사 가능해야 합니다.

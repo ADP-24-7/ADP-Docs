@@ -9,4 +9,31 @@ last_reviewed:
 
 # SaaS Pack
 
-TODO: OAuth Scope, Tenant, Region, Retention, Webhook 검증 범위를 정리합니다.
+## Goal
+
+SaaS Pack은 외부 SaaS로 문서, 업무 데이터, Webhook Event가 이동할 때 필요한 통제를 정의합니다.
+
+## Evaluation Scope
+
+- OAuth Scope
+- Tenant와 Region
+- Retention과 Deletion
+- Subprocessor
+- Upload와 Webhook
+- Tenant Isolation
+- 계약 또는 Enterprise Profile 유효기간
+
+## Controls
+
+- 업무지원 SaaS와 개인신용정보 처리 SaaS를 구분합니다.
+- 공개 약관과 실제 Enterprise 계약 Profile을 동일하게 취급하지 않습니다.
+- Upload 전 Field Routing을 고정합니다.
+- Webhook Signature, Idempotency, Replay를 검증합니다.
+- Profile이 만료되면 `REVIEW` 또는 `BLOCK`합니다.
+
+## Failure Cases
+
+- Scope가 과도한 OAuth Grant
+- 개인신용정보가 포함된 파일의 무통제 Upload
+- Webhook 재전송 중 중복 처리
+- SaaS Region 또는 Retention 조건 변경 미감지

@@ -9,4 +9,33 @@ last_reviewed:
 
 # Policy Release
 
-TODO: Policy와 Artifact의 독립 배포, Shadow, Active, Rollback 절차를 정리합니다.
+Policy Release는 Application Release와 독립적으로 관리합니다.
+
+## Flow
+
+```text
+Experiment Result
+  ↓
+Policy Candidate
+  ↓
+Evidence / Scope / Artifact Digest 검증
+  ↓
+Golden / Failure / Replay Test
+  ↓
+Shadow
+  ↓
+Active
+```
+
+## Required Evidence
+
+- Policy Version
+- Artifact Digest
+- 승인자
+- 유효기간
+- 재검토 Trigger
+- Rollback 대상 Snapshot
+
+## Failure Handling
+
+Evidence 만료, Critical Test 실패, Provider Profile 변경, Audit Gap 발생 시 기존 ACTIVE 정책을 REVIEW 또는 ROLLBACK 상태로 전환합니다.

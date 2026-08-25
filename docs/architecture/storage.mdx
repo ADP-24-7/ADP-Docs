@@ -9,4 +9,23 @@ last_reviewed:
 
 # Storage
 
-TODO: PostgreSQL, Vault Store, S3 Artifact, Redis 선택사항 등 저장소별 책임을 정리합니다.
+Storage는 Source of Truth, Vault Mapping, Versioned Artifact, 보조 Cache를 분리해 관리합니다.
+
+| Store | 저장 대상 | 원칙 |
+| --- | --- | --- |
+| PostgreSQL / RDS | Policy, Evidence, Requirement, Control, Test, Decision Metadata, Approval, Profile | 최종 상태의 Source of Truth |
+| Vault Store | Random Token과 원문 Mapping | Application DB와 권한·Key 분리 |
+| S3 | Dataset Snapshot, Policy Bundle, Detector Artifact, Replay, Audit Export | Versioning, KMS, Checksum |
+| Redis | Rate Limit, Idempotency 보조, 짧은 TTL Cache | 최종 Decision 또는 Mapping의 유일 저장소로 사용 금지 |
+| Kafka / MSK | Audit, Evaluation, Connector Event | MVP 선택사항, 필요 시 Outbox와 함께 도입 |
+
+## Consistency Rules
+
+- 요청 시작 시 `policy_version`, `snapshot_digest`, `effective_at`을 고정합니다.
+- Decision ID와 Egress ID를 연결합니다.
+- Runtime이 참조한 Dataset, Detector, Transform, Metric, Digest를 보존합니다.
+- Vault Mapping은 Scope, Key Version, TTL, 승인 기록과 함께 관리합니다.
+
+## Reproducibility
+
+동일 Canonical Input, Actor, Purpose, Policy Snapshot, Artifact Version에서 동일 Decision과 Reason Code를 반환해야 합니다.

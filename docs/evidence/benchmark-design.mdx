@@ -9,4 +9,28 @@ last_reviewed:
 
 # Benchmark Design
 
-TODO: Dataset Version, Baseline, Metric, Threshold, Failure Case 설계 기준을 정리합니다.
+초기 Benchmark는 제품 범위의 한계가 아니라 공개 데이터로 재현 가능한 시작점입니다.
+
+## Reference Benchmarks
+
+| Benchmark | 검증 대상 | 현재 Claim Scope |
+| --- | --- | --- |
+| 고객상담 Intent / Entity | 짧은 Text의 Privacy, Intent, Critical Recall, Abstention | 공개·합성 상담 분포 |
+| 금융문서 RAG | 긴 문서의 금액, 날짜, 대상, 예외, 근거 보존 | 공개 금융문서·합성 업무문서 |
+| Digital Asset Event / Graph | Structured Event, Graph 관계 보존, Linkability, Settlement | 공개·로컬 Event·합성 Mapping |
+
+## Required Fields
+
+- Dataset Version
+- Split Version
+- Baseline
+- Primary Metric
+- Critical Metric
+- Threshold Basis
+- Failure Case
+- Confidence Interval
+- Claim Scope
+
+## Interpretation Rule
+
+Benchmark PASS는 해당 조건의 결과입니다. 금융회사 전체 Production 성능, 법적 승인, 운영 적합성으로 일반화하지 않습니다.

@@ -9,4 +9,50 @@ last_reviewed:
 
 # Auditability
 
-TODO: Decision Evidence Packet, Timeline, Export 범위, 마스킹 원칙을 정리합니다.
+Auditability는 Gateway가 왜 특정 결정을 내렸고 어떤 외부 전송이 실제로 발생했는지 재구성할 수 있게 만드는 속성입니다.
+
+## Decision Evidence Packet
+
+```yaml
+decision_id:
+action:
+reason_codes:
+data_classes:
+applied_transforms:
+policy_id:
+policy_version:
+policy_snapshot_digest:
+evidence_ids:
+requirement_ids:
+control_ids:
+test_ids:
+experiment_id:
+dataset_version:
+detector_version:
+transform_version:
+provider_or_network_profile_version:
+input_digest:
+audit_trace_id:
+```
+
+## Timeline
+
+```text
+Intake
+  ↓
+Decision
+  ↓
+Transform / Vault
+  ↓
+Outbound Guard
+  ↓
+External Provider / Network
+  ↓
+Response Guard
+  ↓
+Audit
+```
+
+## Export Rules
+
+Audit Export는 역할별 권한을 확인하고 개인, 계좌, Wallet 원문을 기본 노출하지 않습니다.

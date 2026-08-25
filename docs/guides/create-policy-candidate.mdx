@@ -9,4 +9,44 @@ last_reviewed:
 
 # Create Policy Candidate
 
-TODO: Policy Candidate 작성에 필요한 Evidence, Metric, Threshold, Failure Case 항목을 정리합니다.
+## Goal
+
+검증된 분석 결과를 개발팀이 구현 가능한 Policy Candidate로 작성합니다.
+
+## Prerequisites
+
+- 유효한 Evidence와 적용 범위
+- Workload Profile
+- Metric과 Threshold Basis
+- Transform 후보
+- Requirement-Control-Test 연결
+- Failure와 Fallback 조건
+
+## Candidate Fields
+
+```yaml
+policy_candidate_id:
+workload_id:
+actor_scope:
+purpose:
+processing_phase:
+source_ids:
+evidence_status:
+evidence_maturity:
+metric:
+baseline:
+threshold:
+threshold_basis:
+selected_transform:
+field_routing:
+requirement_ids:
+control_ids:
+test_ids:
+artifact_digest:
+review_by:
+valid_until:
+```
+
+## Expected Result
+
+Policy Candidate는 `DRAFT` 또는 `VALIDATED` 후보로 남습니다. Runtime `ACTIVE` 전환은 Shadow 검증과 별도 승인을 요구합니다.

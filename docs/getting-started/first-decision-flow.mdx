@@ -9,4 +9,56 @@ last_reviewed:
 
 # First Decision Flow
 
-TODO: 실제 Decision API Contract가 확정된 뒤 첫 요청 흐름을 작성합니다.
+이 문서는 실제 API Schema가 최종 확정되기 전, 첫 Decision 요청이 어떤 개념 흐름으로 처리되는지 설명합니다.
+
+## Goal
+
+외부 AI, SaaS, Digital Asset 연결 전에 Gateway가 요청 맥락과 Payload를 평가해 `ALLOW`, `TRANSFORM`, `REVIEW`, `BLOCK` 중 하나를 반환합니다.
+
+## Candidate Request Context
+
+```yaml
+request_id:
+idempotency_key:
+tenant_id:
+actor_id_hash:
+actor_role:
+authority_scope:
+workload_id:
+processing_phase:
+channel:
+destination_id:
+original_purpose:
+proposed_purpose:
+policy_at:
+legal_basis_assessment_id:
+approval_reference:
+required_utility:
+protocol_fields:
+payload:
+```
+
+## Flow
+
+1. 요청은 `workload_id`, `purpose`, `channel`, `destination_id`를 포함합니다.
+2. Intake 단계에서 Actor와 Processing Phase를 확인합니다.
+3. Payload를 5-Tier Data Classification 기준으로 분류합니다.
+4. Policy Snapshot과 Provider / Network Profile을 고정합니다.
+5. Decision Core가 Reason Code와 함께 판정합니다.
+6. `TRANSFORM`이면 Vault, HMAC, Generalization, Field Separation을 적용합니다.
+7. Outbound Guard가 최종 Payload를 검사합니다.
+8. Response Guard와 Audit Plane이 결과를 기록합니다.
+
+## Example Outcomes
+
+| Case | Expected Action |
+| --- | --- |
+| 업무지원 SaaS에 공개 문서 업로드 | `ALLOW` 또는 `TRANSFORM` |
+| 외부 AI 요청에 고객 성명 포함 | `TRANSFORM` |
+| 외부 AI 요청에 Private Key 포함 | `BLOCK` |
+| DLT 실행에 Wallet Address 필요 | `ALLOW` with `RETAIN_PROTOCOL` |
+| Travel Rule 원문이 On-chain Payload에 포함 | `BLOCK` 또는 `OFFCHAIN_ROUTING` |
+
+## Important Note
+
+이 문서는 구현 완료된 API 명세가 아닙니다. 실제 Endpoint와 Request / Response Schema는 ADP-BE Contract 확정 후 Reference 문서에 반영합니다.

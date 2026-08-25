@@ -9,4 +9,23 @@ last_reviewed:
 
 # Incident Response
 
-TODO: Failure Case, Review Queue, Rollback, Reconciliation 기준을 정리합니다.
+Incident Response는 실패를 숨기지 않고 Decision, Egress, Response, Audit Timeline으로 추적하는 것을 목표로 합니다.
+
+## Incident Types
+
+- False Allow
+- Raw Egress
+- 비인가 Re-map
+- Audit Gap
+- Connector Timeout
+- SENT_UNKNOWN
+- Reconciliation Required
+- Policy Drift
+
+## Response Steps
+
+1. 영향받은 `policy_version`, `decision_id`, `egress_id`를 식별합니다.
+2. 추가 외부 전송을 제한하거나 Fail Closed로 전환합니다.
+3. Review Queue와 Operator에게 알립니다.
+4. 필요 시 Policy Rollback을 수행합니다.
+5. Incident Timeline과 재발 방지 Control을 기록합니다.

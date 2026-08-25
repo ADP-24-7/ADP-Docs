@@ -9,4 +9,50 @@ last_reviewed:
 
 # Privacy Utility Tradeoff
 
-TODO: Privacy와 Utility 비교 방법을 검증된 실험 범위 안에서 정리합니다.
+Privacy와 Utility는 평균 점수 하나로 선택하지 않습니다. Privacy Hard Gate를 통과한 후보만 Utility와 운영 비용을 비교합니다.
+
+## Metrics
+
+Privacy:
+
+- PII Recall / FPR
+- Span Leakage
+- Record Leakage
+- Re-identification Risk
+- Linkability
+
+Utility:
+
+- Intent Accuracy
+- Entity Recall
+- Critical Fact Preservation
+- Relationship Preservation
+- Settlement Match
+
+System:
+
+- Latency
+- Throughput
+- Error Rate
+- Vault Overhead
+- Review Rate
+
+## Selection Rule
+
+```text
+법·정책 금지
+  ↓
+Privacy / Secret Hard Invariant
+  ↓
+업무 Critical Metric
+  ↓
+전체 Utility
+  ↓
+운영 증거
+  ↓
+Review 부담
+  ↓
+비용 / Latency
+```
+
+낮은 순위의 개선으로 높은 순위의 실패를 상쇄하지 않습니다.

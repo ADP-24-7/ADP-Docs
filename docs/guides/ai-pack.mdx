@@ -9,4 +9,43 @@ last_reviewed:
 
 # AI Pack
 
-TODO: Prompt, RAG, Model 호출에서 Outbound Guard와 Response Guard가 처리할 범위를 정리합니다.
+## Goal
+
+AI Pack은 외부 LLM, RAG, AICC, AI Agent 호출에서 데이터가 Provider로 전달되기 전후의 통제를 정의합니다.
+
+## Flow
+
+```text
+Prompt / Context / File
+  ↓
+Data Classification
+  ↓
+Policy Decision
+  ↓
+Transform / Vault
+  ↓
+Provider Call
+  ↓
+Response Guard
+  ↓
+Audit
+```
+
+## Controls
+
+- Prompt와 Context의 PII, 개인신용정보, Secret 탐지
+- Provider Profile 확인: Region, Retention, Training Use, Subprocessor
+- RAG 검색 결과 재검사
+- Prompt Injection과 Tool Abuse 차단
+- 응답 내 PII 복원, Unsupported Claim, Critical Fact 오류 검사
+
+## Failure Cases
+
+- No-training 또는 Retention 조건 증빙 없이 호출
+- RAG 검색 결과에 원문 고객 정보 포함
+- 외부 문서의 악성 지시가 Tool 실행으로 연결
+- 응답이 금액, 기한, 예외조건을 잘못 인용
+
+## Boundary
+
+AI Pack은 모델 성능만 검증하지 않습니다. Legal Basis, Provider 조건, Payload 변환, Response Guard, Audit까지 함께 검증합니다.

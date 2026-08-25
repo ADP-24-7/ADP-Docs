@@ -9,4 +9,27 @@ last_reviewed:
 
 # Methodology
 
-TODO: Evidence 수집, 분류, 검증, Handoff 기준을 정리합니다.
+Evidence Methodology는 분석 결과를 정책 후보로 사용할 수 있는 수준까지 검토하는 절차입니다.
+
+## Source Grades
+
+| Grade | Source | Usage |
+| --- | --- | --- |
+| A | 법령, 감독규정, 공식 가이드, 공식 로드맵 | 적용성 판단 후보 |
+| B | 샌드박스 지정, 한국은행 실증계획 등 공식 이행 근거 | 지정 범위 내 특례와 부가조건 |
+| C | 뉴스, 공시, 기술 블로그, 시장 신호 | 산업 변화 관측과 가설 발견 |
+| D | 논문, 공개 Benchmark, 합성 데이터 | Offline Evaluation |
+
+## Pipeline
+
+1. Source Registry와 이용조건 등록
+2. Raw Snapshot, Checksum, 수집시점 보존
+3. 법인, 서비스, 기술, 업무, 정책 상태 정규화
+4. 중복, 결측, Parser, OCR, Entity Match 검증
+5. Train, Validation, Holdout, Golden, Adversarial Set 분리
+6. Dataset, Split, Parser, Model, Prompt, Detector, Transform Version 고정
+7. Source 변경 시 영향받는 분석과 Policy 후보를 Review Queue로 전환
+
+## Handoff Rule
+
+Evidence는 Requirement, Control, Test, Policy Candidate로 연결되어야 합니다. 연결되지 않은 Evidence는 참고 근거일 뿐 Runtime 정책 근거가 아닙니다.
