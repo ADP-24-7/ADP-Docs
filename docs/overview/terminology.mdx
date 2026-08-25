@@ -1,0 +1,44 @@
+---
+title: Terminology
+description: Financial Privacy Gateway 공통 용어
+sidebar_position: 4
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Terminology
+
+## Evidence
+
+정책 후보나 처리기법 판단을 뒷받침하는 근거입니다. 문서, 데이터 실험, Benchmark, 운영 검증 결과가 포함될 수 있습니다.
+
+## Policy Candidate
+
+분석과 검토를 통해 제안된 정책 후보입니다. 승인 전에는 Runtime에 직접 적용하지 않습니다.
+
+## Runtime Decision
+
+Gateway가 특정 요청에 대해 반환하는 실행 판정입니다.
+
+```text
+ALLOW
+TRANSFORM
+REVIEW
+BLOCK
+```
+
+## Analysis Result
+
+분석 단계의 결과입니다. Runtime Decision과 구분합니다.
+
+```text
+PASS
+CONDITIONAL_PASS
+HOLD
+FAIL
+```
+
+## Policy Snapshot
+
+특정 시점에 고정된 정책 버전과 관련 Artifact Digest의 조합입니다. 재현 가능한 판정을 위해 요청 처리 시점에 고정합니다.

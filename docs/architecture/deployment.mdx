@@ -1,0 +1,39 @@
+---
+title: Deployment
+description: Documentation Portal 배포 확장 지점
+sidebar_position: 7
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Deployment
+
+ADP-Docs는 Terraform이나 실제 AWS Resource를 생성하지 않습니다. 배포 Artifact를 만들 수 있는 구조만 제공합니다.
+
+## Primary Path
+
+```mermaid
+flowchart TD
+    A[GitHub] --> B[GitHub Actions]
+    B --> C[npm ci]
+    C --> D[npm run build]
+    D --> E[build/]
+    E --> F[S3 Private Origin]
+    F --> G[CloudFront]
+    G --> H[Route53 / ACM]
+```
+
+S3는 Public Bucket으로 전제하지 않습니다. 향후 ADP-Infra에서 CloudFront Origin Access Control 기반 Private Origin을 구성합니다.
+
+## Secondary Path
+
+```mermaid
+flowchart TD
+    A[GitHub] --> B[Docker Build]
+    B --> C[ECR]
+    C --> D[ECS Fargate]
+    D --> E[ALB]
+```
+
+컨테이너 기반 배포가 필요한 경우를 위한 확장 옵션입니다. 정적 Documentation Portal의 기본 Production Target은 S3 + CloudFront입니다.
