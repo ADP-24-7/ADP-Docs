@@ -1,0 +1,29 @@
+---
+title: Decision Reason Codes
+description: 이 문서는 추후 Reason Code 확정 후 보강합니다.
+sidebar_position: 3
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Decision Reason Codes
+
+Reason Code는 Runtime Decision이 왜 `ALLOW`, `TRANSFORM`, `REVIEW`, `BLOCK`이 되었는지 설명하는 감사 단위입니다.
+
+## Initial Categories
+
+| Category | Example Reason |
+| --- | --- |
+| Policy Applicability | 적용 가능한 Evidence 없음, Scope 불일치, 유효기간 만료 |
+| Privacy | Direct Identifier 탐지, Linkability 위험, Cross-scope 연결 위험 |
+| Transform | Vault Token 적용, HMAC 적용, Generalization 적용 |
+| Provider / Network | Retention 조건 미확인, Region 불일치, Profile 만료 |
+| Security | Secret 탐지, Private Key 탐지, Prompt Injection 의심 |
+| Operations | Audit 저장 실패, Connector Timeout, Reconciliation 필요 |
+
+## Constraints
+
+- Reason Code는 사용자에게 보여주는 메시지와 내부 감사 메시지를 분리할 수 있어야 합니다.
+- Secret, 원문 Payload, 개인 식별자는 Reason Code에 포함하지 않습니다.
+- 동일 Policy Snapshot과 동일 입력은 동일한 Reason Code를 반환해야 합니다.

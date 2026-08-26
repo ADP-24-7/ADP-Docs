@@ -1,0 +1,59 @@
+---
+title: Component Boundaries
+description: 이 문서는 추후 컴포넌트 책임 확정 후 보강합니다.
+sidebar_position: 4
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Component Boundaries
+
+ADP는 MSA 형태의 여러 Repository로 나뉘지만, 초기 구현은 과도한 서비스 분리보다 명확한 책임 경계를 우선합니다.
+
+## ADP-BE
+
+Java 21 / Spring Boot 기반 Gateway Runtime입니다.
+
+- 정책·승인·Decision Source of Truth
+- Transform 조정
+- Vault와 Connector 연계
+- Audit Event 생성
+- Runtime API 제공
+
+## ADP-DA
+
+Python 기반 Evaluation Plane입니다.
+
+- Offline 분석
+- Detector 평가
+- Threshold와 Artifact 생성
+- Privacy–Utility–System Benchmark
+- Golden / Failure / Replay Artifact
+
+## ADP-FE
+
+TypeScript 기반 Admin UI입니다.
+
+- Policy Workbench
+- Analysis Dashboard
+- Operations Console
+- Audit Explorer
+
+## ADP-Infra
+
+AWS와 Terraform, 배포 인프라를 관리합니다.
+
+- VPC, ECS, RDS, S3, KMS, Secrets Manager
+- CloudWatch, CloudTrail, WAF
+- GitHub Actions OIDC와 배포 Pipeline
+
+## ADP-Docs
+
+공식 Documentation Portal입니다.
+
+- 제품 설명
+- 공통 Concepts
+- Cross-service Architecture
+- Security와 Operations 모델
+- 공개 가능한 Reference

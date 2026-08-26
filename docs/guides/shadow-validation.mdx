@@ -1,0 +1,47 @@
+---
+title: Shadow Validation
+description: 이 문서는 추후 Shadow 검증 기준 확정 후 보강합니다.
+sidebar_position: 3
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Shadow Validation
+
+## Goal
+
+Shadow Validation은 새 Policy Bundle을 실제 요청에 직접 집행하지 않고, 기존 정책과의 Decision 차이와 위험 신호를 관측하는 단계입니다.
+
+## What to Observe
+
+- Decision Diff
+- False Allow
+- False Review
+- Review Queue 부담
+- Drift
+- Audit Gap
+- Raw Egress Block
+- Connector Error
+- Rollback 영향 범위
+
+## Entry Criteria
+
+- Golden, Failure, Replay Case 준비
+- Policy Snapshot Digest 고정
+- Provider / Network Profile 최신성 확인
+- Reason Code와 Monitoring 준비
+- Rollback 절차 정의
+
+## Stop Criteria
+
+- Critical Leakage
+- Raw Egress
+- Audit Event 누락
+- 비인가 Re-map
+- Rollback 불가
+- 예상 밖의 Critical Decision Diff
+
+## Expected Result
+
+Shadow 결과는 Active 전환의 입력입니다. Shadow 통과가 Production 적합성을 자동으로 의미하지 않습니다.

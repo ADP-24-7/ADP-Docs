@@ -1,0 +1,33 @@
+---
+title: Data Protection
+description: 이 문서는 추후 데이터 보호 통제 확정 후 보강합니다.
+sidebar_position: 2
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Data Protection
+
+Data Protection은 데이터 유형과 채널에 따라 최소 필요 정보만 외부로 전달하도록 만드는 통제입니다.
+
+## Controls
+
+- Direct Identifier Detection
+- Vault Tokenization
+- HMAC Pseudonymization
+- Generalization
+- Field Separation
+- Off-chain Routing
+- Response Rescan
+
+## Hard Rules
+
+- 주민등록번호, 사업자번호 등 고유식별정보는 기본 차단합니다.
+- Private Key, Seed Phrase, API Key는 채널과 무관하게 차단합니다.
+- Travel Rule 원문은 On-chain Payload가 아니라 Off-chain 보안 채널로 분리합니다.
+- Wallet Address는 DLT Protocol 필수 필드일 때만 원형 보존합니다.
+
+## Audit Requirements
+
+각 변환은 `decision_id`, `policy_version`, `transform_version`, `field_routing`, `input_digest`와 함께 추적되어야 합니다.

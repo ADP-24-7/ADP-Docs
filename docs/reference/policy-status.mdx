@@ -1,0 +1,27 @@
+---
+title: Policy Status
+description: 이 문서는 추후 상태 정의 확정 후 보강합니다.
+sidebar_position: 4
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Policy Status
+
+| Status | Meaning | Runtime Use |
+| --- | --- | --- |
+| DRAFT | 작성 중인 정책 후보 | 불가 |
+| VALIDATED | 근거, Metric, Control, Test 검토 완료 | 직접 사용 불가, Shadow 후보 |
+| SHADOW | 비집행 비교 검증 중 | 기존 정책과 Decision Diff만 관측 |
+| ACTIVE | Runtime Decision에 사용 | 가능 |
+| DEPRECATED | 대체 예정 | 제한적 유지 |
+| RETIRED | 사용 종료 | 불가 |
+| ROLLBACK | Critical Failure로 이전 Snapshot 복귀 | 복구 이벤트 |
+
+## Transition Rules
+
+- DRAFT에서 VALIDATED로 가려면 유효 Evidence와 재현 가능한 Experiment가 필요합니다.
+- VALIDATED에서 SHADOW로 가려면 Golden, Failure, Replay Case가 필요합니다.
+- SHADOW에서 ACTIVE로 가려면 승인과 운영 관측 결과가 필요합니다.
+- ACTIVE 상태라도 Evidence 만료, Provider 변경, Critical Failure가 발생하면 REVIEW 또는 ROLLBACK으로 강등합니다.

@@ -1,0 +1,48 @@
+---
+title: Evaluation Artifact
+description: 이 문서는 추후 ADP-DA Artifact Schema 확정 후 보강합니다.
+sidebar_position: 2
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Evaluation Artifact
+
+## Definition
+
+Evaluation Artifact는 ADP-DA의 분석 결과를 개발팀과 Reviewer가 검토할 수 있도록 고정한 산출물입니다. Runtime 정책을 직접 변경하지 않고 Policy Candidate의 입력으로 사용합니다.
+
+## Schema
+
+```yaml
+artifact_id:
+artifact_version:
+status:
+workload_id:
+experiment_id:
+dataset_version:
+source_ids:
+metrics:
+threshold_basis:
+claim_scope:
+limitations:
+failure_cases:
+digest:
+```
+
+## Required Fields
+
+- Workload와 Dataset Version
+- Metric, Baseline, Threshold
+- Threshold Basis
+- Evidence Maturity
+- 허용되는 주장과 금지되는 일반화
+- Failure Case
+- Artifact Digest
+
+## Constraints
+
+- `candidate` 상태 Artifact는 Runtime Active에 사용할 수 없습니다.
+- 공개·합성 데이터 결과는 Production 성능 주장으로 승격하지 않습니다.
+- Metric 평균만으로 Critical Group 실패를 숨기지 않습니다.

@@ -1,0 +1,51 @@
+---
+title: Data Flow
+description: 이 문서는 추후 Data Flow 상세 검토 후 보강합니다.
+sidebar_position: 5
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Data Flow
+
+Data Flow는 요청이 Gateway를 통과하면서 어떤 순서로 분류, 판정, 변환, 외부 연결, 감사 기록을 거치는지 설명합니다.
+
+```mermaid
+flowchart TD
+    A[Request] --> B[Intake]
+    B --> C[Actor / Purpose / Workload]
+    C --> D[Data Classification]
+    D --> E[Policy Snapshot Decision]
+    E --> F{Action}
+    F -->|ALLOW| G[Outbound Guard]
+    F -->|TRANSFORM| H[Transform / Vault / Field Router]
+    F -->|REVIEW| I[Review Queue]
+    F -->|BLOCK| J[Blocked Audit Event]
+    H --> G
+    G --> K[AI / SaaS / Digital Asset]
+    K --> L[Response Guard]
+    L --> M[Audit / Operations]
+```
+
+## Data Minimization
+
+원문 Dataset, Prompt 전문, 고객 문서 전체 Payload, Secret, Private Key는 관리자 화면이나 로그에 복제하지 않습니다.
+
+## Correlation
+
+Runtime은 다음 식별자를 연결해야 합니다.
+
+- `request_id`
+- `decision_id`
+- `egress_id`
+- `audit_trace_id`
+- `policy_version`
+- `policy_snapshot_digest`
+
+## Failure Cases
+
+- Decision과 실제 Egress Payload가 분리되는 경우
+- Transform 전 원문 Payload가 외부로 전송되는 경우
+- Audit Event 없이 고위험 Decision이 완료되는 경우
+- Provider 응답 재검사 없이 사용자에게 전달되는 경우

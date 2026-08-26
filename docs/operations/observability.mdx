@@ -1,0 +1,49 @@
+---
+title: Observability
+description: 이 문서는 추후 관측 Metric 확정 후 보강합니다.
+sidebar_position: 1
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Observability
+
+Observability는 Runtime이 정상적으로 판정, 변환, 전송, 감사하는지 확인하기 위한 운영 모델입니다.
+
+## Logs
+
+기록 가능한 예:
+
+- `request_id`
+- `decision_id`
+- `policy_version`
+- `connector`
+- `action`
+- `reason_code`
+- `result`
+- `duration`
+- `error_category`
+
+기록 금지:
+
+- 고객·계좌·Wallet 원문
+- Secret
+- Raw Feature Payload
+- Prompt 전문
+- Chain-of-Thought
+
+## Metrics
+
+- `decision_total`
+- `review_queue_size`
+- `connector_error_total`
+- `raw_egress_block_total`
+- `audit_gap_total`
+- `reconciliation_pending_total`
+
+Metric Label은 낮은 Cardinality로 제한합니다.
+
+## Trace
+
+Trace는 Intake부터 Audit까지 지연과 실패 구간을 분리해야 합니다.

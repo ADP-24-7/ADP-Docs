@@ -1,0 +1,41 @@
+---
+title: Policy Contract
+description: Gateway Policy Contract의 공개 문서 초안
+sidebar_position: 1
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Policy Contract
+
+## Definition
+
+Policy Contract는 분석 Evidence와 개발 Runtime 사이에서 공유되는 정책 후보의 최소 구조입니다. 이 문서는 공개 가능한 개념과 필드 수준만 설명합니다.
+
+## Required Context
+
+- `workload_id`
+- `actor_scope`
+- `purpose`
+- `processing_phase`
+- `source_ids`
+- `evidence_status`
+- `metric`
+- `threshold_basis`
+- `selected_transform`
+- `requirement_ids`
+- `control_ids`
+- `test_ids`
+- `artifact_digest`
+
+## Constraints
+
+- 승인 전 Policy Candidate는 Runtime을 직접 변경하지 않습니다.
+- Artifact Digest가 고정되지 않은 산출물은 Active 승격 대상이 아닙니다.
+- Requirement, Control, Test 추적성이 누락되면 HOLD합니다.
+- 실제 Secret, 원문 고객 데이터, 내부 Network 값은 Contract 예제에 포함하지 않습니다.
+
+## Compatibility
+
+상세 구현 Schema는 각 서비스 Repository의 구현 단계에서 관리합니다. ADP-Docs는 Cross-service 이해를 위한 공식 설명만 둡니다.

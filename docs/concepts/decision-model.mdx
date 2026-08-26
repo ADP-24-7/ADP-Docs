@@ -1,0 +1,43 @@
+---
+title: Decision Model
+description: Runtime Decision과 Analysis Result의 구분
+sidebar_position: 5
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Decision Model
+
+## Overview
+
+Decision Model은 Gateway Runtime이 요청을 어떻게 판정하는지 설명합니다.
+
+## Runtime Decision
+
+```text
+ALLOW
+TRANSFORM
+REVIEW
+BLOCK
+```
+
+- `ALLOW`: 승인된 조건에서 그대로 외부 연결 가능
+- `TRANSFORM`: 변환 후 외부 연결 가능
+- `REVIEW`: 사람 또는 승인 Workflow 검토 필요
+- `BLOCK`: 외부 연결 차단
+
+## Analysis Result
+
+```text
+PASS
+CONDITIONAL_PASS
+HOLD
+FAIL
+```
+
+분석 결과는 Runtime Decision이 아닙니다. 분석 결과는 Policy Candidate와 Threshold 근거를 만들기 위한 입력입니다.
+
+## Constraint
+
+동일 Canonical Input, Actor, Purpose, Policy Snapshot, Artifact Version에서는 동일한 Decision과 Reason Code를 반환해야 합니다.

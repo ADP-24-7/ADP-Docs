@@ -1,0 +1,49 @@
+:root {
+  --ifm-color-primary: #1659c7;
+  --ifm-color-primary-dark: #134fb3;
+  --ifm-color-primary-darker: #124aa8;
+  --ifm-color-primary-darkest: #0f3d8b;
+  --ifm-color-primary-light: #1b64dc;
+  --ifm-color-primary-lighter: #246de4;
+  --ifm-color-primary-lightest: #437fe8;
+  --ifm-font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ifm-heading-font-weight: 700;
+}
+
+.hero {
+  background: #0d1829;
+  color: #ffffff;
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  letter-spacing: 0;
+}
+
+.hero__subtitle {
+  color: #d7e2f5;
+  max-width: 760px;
+}
+
+.homepageSection {
+  padding: 4rem 0;
+}
+
+.docGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.docCard {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  color: var(--ifm-font-color-base);
+  padding: 1.25rem;
+  text-decoration: none;
+}
+
+.docCard:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}

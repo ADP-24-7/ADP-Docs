@@ -1,0 +1,40 @@
+---
+title: Policy Lifecycle
+description: Policy 후보부터 Active와 Rollback까지의 상태 모델
+sidebar_position: 4
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Policy Lifecycle
+
+## Overview
+
+Policy Lifecycle은 분석 후보가 Runtime에 적용 가능한 정책으로 승격되는 과정을 설명합니다.
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> VALIDATED
+    VALIDATED --> SHADOW
+    SHADOW --> ACTIVE
+    ACTIVE --> DEPRECATED
+    DEPRECATED --> RETIRED
+    ACTIVE --> ROLLBACK: Critical Failure
+    SHADOW --> ROLLBACK: Critical Failure
+```
+
+## Core States
+
+- `DRAFT`: 작성 중인 정책 후보
+- `VALIDATED`: Review를 통과한 후보
+- `SHADOW`: Runtime 영향 없이 비교 검증 중인 상태
+- `ACTIVE`: 실제 Runtime 판정에 사용되는 상태
+- `DEPRECATED`: 대체 예정 상태
+- `RETIRED`: 사용 종료 상태
+- `ROLLBACK`: Critical Failure로 이전 Snapshot 복구가 필요한 상태
+
+## Hold Conditions
+
+Requirement, Control, Test, Evidence, Artifact Digest 중 핵심 항목이 누락되면 Active로 승격하지 않습니다.

@@ -1,0 +1,33 @@
+---
+title: Identity and Access
+description: 이 문서는 추후 IAM 설계 확정 후 보강합니다.
+sidebar_position: 3
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Identity and Access
+
+Identity and Access는 Policy 작성, 검토, 운영, 감사를 분리하는 것을 목표로 합니다.
+
+## Roles
+
+- Business / Workload Owner
+- Analyst / AI Evaluator
+- Domain / Compliance Reviewer
+- Privacy / Security Reviewer
+- Developer
+- Operator / SRE
+- Auditor
+
+## Separation of Duties
+
+- Analyst는 Policy 후보를 만들 수 있지만 ACTIVE 전환 권한을 갖지 않습니다.
+- Developer는 Contract와 Control을 구현하지만 정책값을 임의로 변경하지 않습니다.
+- Operator는 장애 대응과 Rollback을 수행하지만 Policy 작성·승인과 분리됩니다.
+- Auditor는 마스킹된 읽기 전용 조회와 Export만 수행합니다.
+
+## Access Principle
+
+역할별 화면과 API DTO는 서버 측 Field Allowlist와 Masking을 적용해야 합니다.

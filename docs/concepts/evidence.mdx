@@ -1,0 +1,44 @@
+---
+title: Evidence
+description: Evidence 개념과 개발 Handoff 연결
+sidebar_position: 2
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Evidence
+
+## Overview
+
+Evidence는 Gateway Policy 후보를 뒷받침하는 근거입니다. 공식 문서, 논문, 데이터 실험, Benchmark, 운영 검증 결과가 포함될 수 있습니다.
+
+## Why it matters
+
+Gateway는 성능 최적화만으로 정책을 결정하지 않습니다. Policy, Privacy, Utility, Operational Safety 근거가 순서대로 검토되어야 합니다.
+
+## Core Model
+
+```mermaid
+flowchart TD
+    A[Evidence] --> B[Experiment]
+    B --> C[Metric / Threshold]
+    C --> D[Policy Candidate]
+    D --> E[Validation]
+    E --> F[Shadow]
+    F --> G[Active]
+```
+
+## Failure / Hold Conditions
+
+- 출처가 불명확한 Evidence
+- 검증 범위를 넘어 일반화된 실험 결과
+- Threshold 근거 부재
+- Failure Case 미기록
+- 개발 Handoff Contract 누락
+
+## Related Concepts
+
+- Policy Lifecycle
+- Decision Model
+- Evaluation Artifact

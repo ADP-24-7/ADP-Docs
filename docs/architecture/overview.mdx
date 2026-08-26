@@ -1,0 +1,50 @@
+---
+title: Architecture Overview
+description: Financial Privacy Gateway 공통 아키텍처
+sidebar_position: 1
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Architecture Overview
+
+Financial Privacy Gateway는 네 개의 Plane을 기준으로 설명합니다.
+
+```text
+Governance Control Plane
+Runtime Data Plane
+Evaluation Evidence Plane
+Audit Operations Plane
+```
+
+## Responsibility Split
+
+```text
+Java / Spring Boot
+→ Runtime Policy Enforcement
+→ Decision Source of Truth
+
+Python
+→ Offline Analysis
+→ AI / Detector Evaluation
+→ Threshold / Artifact Generation
+
+TypeScript Web UI
+→ Policy
+→ Analysis
+→ Operations
+→ Audit Portal
+```
+
+## Initial System Shape
+
+```text
+Modular Monolith
++
+Independent Python Evaluation Service
++
+Web UI
+```
+
+실측된 독립 배포, 장애 격리, 부하 요구가 존재하지 않는 서비스까지 과도하게 MSA로 분리하지 않습니다.

@@ -1,0 +1,36 @@
+---
+title: Activate Policy
+description: 이 문서는 추후 승인 Workflow 확정 후 보강합니다.
+sidebar_position: 4
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Activate Policy
+
+## Goal
+
+검증된 Policy Bundle을 Runtime Decision에 실제 적용합니다.
+
+## Prerequisites
+
+- VALIDATED 상태의 Policy Candidate
+- Shadow 결과 검토 완료
+- Domain, Compliance, Privacy/Security Review
+- Golden / Failure / Replay Test 통과
+- Artifact Digest와 Policy Snapshot 고정
+- Rollback 대상 Version 확인
+
+## Activation Checklist
+
+- 적용 Workload와 Scope가 명확한가?
+- Evidence 유효기간이 남아 있는가?
+- Threshold Basis가 승인되었는가?
+- Provider 또는 Network Profile이 만료되지 않았는가?
+- Decision Reason Code가 Audit에 남는가?
+- 실패 시 이전 Snapshot으로 복귀 가능한가?
+
+## Expected Result
+
+ACTIVE 상태의 Policy는 요청별 Runtime Decision에 사용됩니다. Application Release와 Policy Release는 독립적으로 배포·Rollback할 수 있어야 합니다.

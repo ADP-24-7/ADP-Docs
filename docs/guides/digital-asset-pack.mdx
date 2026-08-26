@@ -1,0 +1,48 @@
+---
+title: Digital Asset Pack
+description: 이 문서는 추후 Digital Asset Pack Reference 구현 기준 확정 후 보강합니다.
+sidebar_position: 8
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Digital Asset Pack
+
+## Goal
+
+Digital Asset Pack은 DLT, RPC, 예금토큰, Stablecoin, Custody, Travel Rule 관련 외부 연결에서 On-chain / Off-chain 분리와 정산 상태 추적을 검증합니다.
+
+## Core Principle
+
+고객, 계좌, KYC, Travel Rule 원문은 On-chain에 기록하지 않습니다. Protocol 실행에 필요한 필드만 원형 보존하고, 개인과 연결되는 정보는 Off-chain Vault 또는 전용 보안 채널로 분리합니다.
+
+## Channel Rules
+
+- Wallet Address: DLT 실행에서는 `RETAIN_PROTOCOL`, AI 채널에서는 `VAULT_TOKEN`
+- Transaction Hash: DLT 실행에서는 `RETAIN_PROTOCOL`, AI 채널에서는 `HMAC_PSEUDO`
+- Travel Rule Data: `OFFCHAIN_ROUTING`
+- Private Key, Seed Phrase: 항상 `BLOCK`
+
+## State Model
+
+```text
+REQUESTED
+  ↓
+POLICY_APPROVED
+  ↓
+SUBMITTED
+  ↓
+PENDING_FINALITY
+  ↓
+FINALIZED
+  ↓
+SETTLED
+```
+
+## Failure Cases
+
+- 고객 실명 또는 계좌정보가 On-chain Payload에 포함
+- Reorg, Replacement, Timeout 후 내부 장부와 원장 상태 불일치
+- 동일 요청의 중복 Submit
+- Mock Settlement 성공을 법적 최종성으로 해석

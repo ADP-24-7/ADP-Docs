@@ -1,0 +1,41 @@
+---
+title: System Context
+description: 이 문서는 추후 시스템 경계 확정 후 보강합니다.
+sidebar_position: 2
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# System Context
+
+System Context는 Gateway가 어떤 외부 연결을 통제하고, 어떤 Repository가 어떤 책임을 가지는지 설명합니다.
+
+```mermaid
+flowchart LR
+    U[업무 사용자 / 내부 시스템] --> G[Financial Privacy Gateway]
+    G --> AI[AI Provider / LLM API]
+    G --> S[SaaS Tenant / Webhook]
+    G --> D[DLT Node / RPC / Settlement]
+    G --> A[Audit / Operations]
+    E[ADP-DA Evaluation Artifact] --> G
+    P[Policy Reviewer] --> G
+```
+
+## External Targets
+
+- AI Provider: Prompt, RAG Context, File, Model Response
+- SaaS Provider: Upload, OAuth Scope, Tenant, Webhook, Retention
+- Digital Asset Network: Wallet Address, Transaction Hash, RPC, Settlement State
+
+## Repository Context
+
+- ADP-BE: Java Gateway Runtime과 Decision Source of Truth
+- ADP-DA: Offline 분석, Detector 평가, Threshold·Artifact 생성
+- ADP-FE: Policy, Analysis, Operations, Audit 화면
+- ADP-Infra: AWS, Terraform, 배포와 운영 인프라
+- ADP-Docs: 공식 제품 문서와 공통 개념
+
+## Boundary
+
+ADP-Docs는 서비스 내부 구현 세부사항을 담지 않습니다. Cross-service로 공유해야 하는 용어, 아키텍처, Contract, Security, Operations 모델만 설명합니다.

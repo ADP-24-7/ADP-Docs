@@ -1,0 +1,30 @@
+---
+title: Backup and Recovery
+description: 이 문서는 추후 복구 기준 확정 후 보강합니다.
+sidebar_position: 5
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Backup and Recovery
+
+Backup and Recovery는 Policy, Artifact, Audit, Vault Mapping의 복구 가능성을 검증합니다.
+
+## Recovery Targets
+
+- RDS PITR
+- S3 Versioned Artifact 복원
+- Policy Snapshot Rollback
+- Audit Export 재생성
+- Vault Mapping Scope 검증
+
+## Drill Requirements
+
+- Stage 환경에서 실제 복구 훈련을 수행합니다.
+- RTO와 RPO는 임의로 확정하지 않고 실측 후 업무 Owner가 승인합니다.
+- 복구 후 Decision, Vault, Audit, Settlement 상태 불일치를 확인합니다.
+
+## Evidence
+
+복구 훈련 결과는 Deployment Evidence Packet과 Incident Timeline에 연결합니다.

@@ -1,0 +1,60 @@
+---
+title: Control and Data Plane
+description: 이 문서는 추후 Plane별 상세 책임 확정 후 보강합니다.
+sidebar_position: 3
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Control and Data Plane
+
+Financial Privacy Gateway는 네 개의 Plane으로 나눠 설명합니다.
+
+## Governance Control Plane
+
+Evidence, Requirement, Policy, Approval, Profile, Lifecycle을 관리합니다. Runtime이 어떤 정책을 적용할 수 있는지 결정하는 통제 기준입니다.
+
+주요 책임:
+
+- Evidence Registry
+- Requirement-Control-Test Traceability
+- Policy Candidate Review
+- Shadow, Active, Rollback Lifecycle
+- Provider / Network Profile 관리
+
+## Runtime Data Plane
+
+실제 요청을 받아 분류, 판정, 변환, 외부 연결을 수행합니다.
+
+주요 책임:
+
+- Intake와 Data Classification
+- Policy Snapshot 기반 Decision
+- Transform, Vault, Field Router
+- AI / SaaS / Digital Asset Connector
+- Outbound Guard와 Response Guard
+
+## Evaluation Evidence Plane
+
+ADP-DA가 담당하는 Offline 분석과 평가 영역입니다. Runtime 허용 여부를 직접 바꾸지 않고, 검증된 Artifact를 Governance Plane에 제출합니다.
+
+주요 책임:
+
+- Dataset Version
+- Experiment Result
+- Metric, Baseline, Threshold
+- Detector / Transform 평가
+- Golden, Failure, Replay Artifact
+
+## Audit Operations Plane
+
+판정부터 외부 전송, 응답, 장애, Rollback까지 추적합니다.
+
+주요 책임:
+
+- Decision Evidence Packet
+- Log, Metric, Trace
+- Incident와 Reconciliation
+- Review Queue
+- Audit Export

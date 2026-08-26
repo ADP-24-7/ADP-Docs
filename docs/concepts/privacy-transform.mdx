@@ -1,0 +1,69 @@
+---
+title: Privacy Transform
+description: 이 문서는 추후 처리기법별 검증 결과 기반으로 보강합니다.
+sidebar_position: 7
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Privacy Transform
+
+Privacy Transform은 외부 연결 전에 데이터 노출을 줄이면서 업무 Utility를 필요한 수준으로 유지하기 위한 처리기법입니다. 어떤 Transform이 항상 우월한 것은 아니며, Workload와 Channel에 따라 선택합니다.
+
+## Transform Types
+
+### Mask
+
+화면 표시나 문서 공유에서 일부 값을 가립니다.
+
+```text
+홍길동 → 홍**
+010-1234-5678 → 010-****-5678
+```
+
+관계 분석이나 동일 고객 연결이 필요한 경우 Utility 손실이 클 수 있습니다.
+
+### HMAC Pseudonymization
+
+비밀키 기반으로 같은 입력을 같은 가명값으로 변환합니다. 동일 고객 관계를 유지해야 하지만 원문 복원이 필요 없는 분석에 적합합니다.
+
+```text
+HMAC(secret_key, customer123) → cst_73af...
+```
+
+### Vault Tokenization
+
+원문은 별도 Vault에 저장하고 외부에는 Token만 전달합니다. 승인된 내부 시스템에서 제한적으로 재매핑이 필요한 경우 사용합니다.
+
+```text
+계좌번호 110-123-456789 → acct_tok_8F31
+```
+
+### Generalization
+
+정밀도를 낮춰 재식별 위험을 줄입니다.
+
+```text
+37세 → 30대
+42,134,912원 → 4천만~5천만원
+```
+
+### Field Separation
+
+외부 Provider에는 업무 수행에 필요한 최소 필드만 전달하고, 직접 식별자와 Mapping 정보는 내부 시스템에 남깁니다.
+
+## Selection Rules
+
+- Privacy Hard Gate를 먼저 통과해야 합니다.
+- 업무 Critical Metric이 유지되는지 확인해야 합니다.
+- Relationship Preservation이 필요한 업무는 HMAC 또는 Vault Token 후보를 검토합니다.
+- 복원이 필요하면 HMAC이 아니라 Vault Token을 검토합니다.
+- Technical Secret은 Transform 후보가 아니라 차단 대상입니다.
+
+## Related Concepts
+
+- Data Classification
+- Evidence
+- Decision Model
+- Policy Contract

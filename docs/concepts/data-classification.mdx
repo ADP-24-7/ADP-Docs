@@ -1,0 +1,48 @@
+---
+title: Data Classification
+description: 이 문서는 추후 데이터 유형 정의 확정 후 보강합니다.
+sidebar_position: 6
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Data Classification
+
+Financial Privacy Gateway는 금융 데이터를 5개 Tier로 분류하고, 채널별로 다른 처리를 적용합니다. 이 분류는 데이터를 일괄 삭제하기 위한 목록이 아니라, 업무 목적과 외부 전송 채널에 따라 `BLOCK`, `TRANSFORM`, `RETAIN_PROTOCOL`, `OFFCHAIN_ROUTING`을 결정하기 위한 기준입니다.
+
+## 5-Tier Taxonomy
+
+| Tier | 예시 | 기본 원칙 |
+| --- | --- | --- |
+| Tier 1 Direct Identifier | 주민등록번호, 사업자번호, 고객 성명, 전화번호, 이메일 | 고유식별정보는 차단, 나머지는 목적에 따라 토큰화·가명화 |
+| Tier 2 Financial Identifier | 계좌번호, 카드번호, Customer ID, 고객-Wallet Mapping | 외부 노출 금지, 내부 대사 목적은 Vault Token 중심 |
+| Tier 3 Linkable Transaction Data | 거래일시, 금액, 가맹점, Wallet Address, Transaction Hash | 재식별 위험을 보되 Protocol 필수 필드는 예외 관리 |
+| Tier 4 Sensitive Context | 상담 본문, 신용점수, FDS Alert, Travel Rule, KYC/AML | Field Separation과 Off-chain Routing 우선 |
+| Tier 5 Technical Secret | API Key, Access Token, Private Key, Seed Phrase | 채널과 관계없이 Fail-Closed BLOCK |
+
+## Channel Override
+
+같은 데이터도 채널에 따라 다르게 처리합니다.
+
+### AI / SaaS
+
+- 고객 성명: `VAULT_TOKEN`
+- 전화번호, 이메일: `HMAC_PSEUDO`
+- Wallet Address: `VAULT_TOKEN`
+- 상담 본문: `TRANSFORM`
+- Technical Secret: `BLOCK`
+
+### Digital Asset
+
+- 고객 성명, 계좌번호, KYC 원문: `BLOCK`
+- Wallet Address, Transaction Hash: `RETAIN_PROTOCOL`
+- Travel Rule Data: `OFFCHAIN_ROUTING`
+- Private Key, Seed Phrase: `BLOCK`
+
+## Failure Conditions
+
+- Tier 5 탐지 후 외부 전송을 계속하는 경우
+- Travel Rule 정보를 Public Ledger에 평문 기록하는 경우
+- Wallet Address를 AI 채널에 원형 그대로 전달하는 경우
+- Masking만으로 가명정보와 익명정보의 차이를 무시하는 경우

@@ -1,0 +1,7 @@
+services:
+  adp-docs:
+    build:
+      context: .
+    container_name: adp-docs
+    ports:
+      - "8080:80"

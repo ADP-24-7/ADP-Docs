@@ -1,0 +1,32 @@
+---
+title: Application Release
+description: 이 문서는 추후 Application Release 절차 확정 후 보강합니다.
+sidebar_position: 3
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Application Release
+
+Application Release는 코드와 인프라 실행 단위를 배포하는 과정입니다. Policy Release와 분리해 추적합니다.
+
+## Flow
+
+1. Pull Request에서 Unit, Contract, Integration Test 실행
+2. Dependency, Secret, Container Scan
+3. Image Digest 고정
+4. Dev 또는 Stage 배포
+5. DB Migration과 Smoke Test
+6. Failure Drill과 Rollback 검증
+
+## Release Evidence
+
+- Git SHA
+- Image Digest
+- Migration Version
+- Test Result
+- Security Scan Result
+- Deployment Time
+- Smoke Test Result
+- Rollback Record

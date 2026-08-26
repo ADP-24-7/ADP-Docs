@@ -1,0 +1,53 @@
+---
+title: Policy vs Runtime Decision
+description: 이 문서는 추후 Policy Contract 확정 후 보강합니다.
+sidebar_position: 8
+status: draft
+owner: ADP
+last_reviewed:
+---
+
+# Policy vs Runtime Decision
+
+Policy와 Runtime Decision은 다릅니다. Policy는 승인된 조건과 통제 기준의 Versioned Bundle이고, Runtime Decision은 특정 요청에 대해 같은 Policy Snapshot을 적용한 결과입니다.
+
+## Policy
+
+Policy는 다음을 포함합니다.
+
+- 적용 업무와 목적
+- Evidence와 Requirement
+- Control과 Test
+- Threshold와 Transform
+- Provider 또는 Network Profile
+- 유효기간과 재검토 Trigger
+- 승인자와 Artifact Digest
+
+## Runtime Decision
+
+Runtime Decision은 요청별 결과입니다.
+
+```text
+ALLOW
+TRANSFORM
+REVIEW
+BLOCK
+```
+
+같은 Policy라도 Actor, Purpose, Processing Phase, Destination, Payload, Provider Profile 상태에 따라 Decision은 달라질 수 있습니다.
+
+## Important Distinction
+
+분석 결과:
+
+```text
+PASS / CONDITIONAL_PASS / HOLD / FAIL
+```
+
+Runtime 결과:
+
+```text
+ALLOW / TRANSFORM / REVIEW / BLOCK
+```
+
+분석 `PASS`는 Runtime `ALLOW`가 아닙니다. Runtime 허용은 별도 승인, Contract, Test, Profile 최신성, Audit 가능성을 요구합니다.
