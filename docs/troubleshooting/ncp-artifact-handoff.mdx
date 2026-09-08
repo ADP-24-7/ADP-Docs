@@ -48,6 +48,10 @@ handoff/validated/{artifact-id}/{artifact-version}/{lowercase-sha256}.json
 Manifest 내부의 5개 file reference도 같은 규칙을 만족해야 합니다. URL 전체, `..`, 역슬래시,
 대문자 digest, 임의 파일명, 다른 prefix는 저장소 호출 전에 차단됩니다.
 
+형식 검증만으로 content-addressed storage가 완성되지는 않습니다. BE는 Manifest와 5개 Artifact 각각에 대해
+다운로드한 raw bytes의 SHA-256을 계산하고 object key의 파일명 digest와 비교합니다. 이 physical digest
+검증이 끝난 뒤 P0-5가 canonical JSON logical digest를 별도로 검증합니다.
+
 ## Bucket과 Endpoint 오구성
 
 BE QA 설정은 다음 값으로 고정합니다.
@@ -94,6 +98,11 @@ make ncp-artifact-ingest-e2e
 하네스는 DA의 committed secret-free ingest reference를 읽고, 실제 NCP Object를 BE API로 수용한 뒤
 `CANDIDATE`, digest, manifest reference와 DB 단일 row를 검증합니다. 성공 증적은
 `ADP-BE/build/ncp-artifact-ingest-e2e/evidence.json`에 생성되며 Credential 값은 포함하지 않습니다.
+
+Evidence에는 `reference_producer_git_sha`, 현재 `da_git_sha`, `da_worktree_clean`,
+`reference_committed_at_da_head`, `storage_reference_digest_match`를 각각 기록합니다. Squash merge를 사용하면
+게시 당시 producer SHA가 현재 main의 조상이 아닐 수 있으므로 `producer_head_match`는 별도 사실로 남기고
+임의로 동일하다고 처리하지 않습니다.
 
 2026-09-08 최초 연결에서는 DA `main` 게시 Bundle을 대상으로 실제 NCP read부터 BE Lifecycle
 `CANDIDATE` 저장까지 통과했습니다.
