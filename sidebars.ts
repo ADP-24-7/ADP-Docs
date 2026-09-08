@@ -100,6 +100,13 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Troubleshooting',
+      items: [
+        'troubleshooting/ncp-artifact-handoff',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Evidence / Benchmark',
       items: [
         'evidence/methodology',

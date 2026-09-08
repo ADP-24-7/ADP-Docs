@@ -1,0 +1,120 @@
+---
+title: NCP Artifact Handoff Troubleshooting
+description: DA가 게시한 NCP Digital Asset Bundle을 BE Lifecycle Candidate로 수용할 때의 장애 분석 기준입니다.
+sidebar_position: 1
+status: active
+owner: ADP
+last_reviewed: 2026-09-08
+---
+
+# NCP Artifact Handoff Troubleshooting
+
+## 적용 범위
+
+```text
+DA Bundle Publish
+→ NCP Object Storage
+→ manifestReference + expectedContentDigest
+→ BE NCP ContentStore
+→ P0-5 Trusted Validation
+→ Lifecycle CANDIDATE
+```
+
+이 문서는 Credential 값을 기록하지 않습니다. 장애 Evidence에는 endpoint 종류, bucket alias, object key,
+reason code, digest 일치 여부와 Git SHA만 남깁니다.
+
+## Digest 두 종류를 혼동하는 문제
+
+DA reference에는 다음 두 digest가 존재할 수 있습니다.
+
+| 값 | 의미 | BE ingest 요청 포함 여부 |
+|---|---|---|
+| `expectedContentDigest` | `content_digest` 필드를 제외한 canonical Manifest 내용의 SHA-256 | 포함 |
+| `storageManifestDigest` | NCP에 저장된 Manifest 파일 bytes의 SHA-256 | 미포함 |
+
+`storageManifestDigest`를 BE 요청에 전달하면 Object 자체가 정상이어도
+`DIGITAL_ASSET_ARTIFACT_DIGEST_MISMATCH`가 발생합니다. BE에는 반드시
+`manifestReference + expectedContentDigest`만 전달합니다.
+
+## Local 검증 성공 후 NCP에서 실패하는 문제
+
+로컬 경로와 NCP object key는 서로 다른 신뢰 경계입니다. NCP Adapter는 DA가 생성하는 다음 형태만
+허용합니다.
+
+```text
+handoff/validated/{artifact-id}/{artifact-version}/{lowercase-sha256}.json
+```
+
+Manifest 내부의 5개 file reference도 같은 규칙을 만족해야 합니다. URL 전체, `..`, 역슬래시,
+대문자 digest, 임의 파일명, 다른 prefix는 저장소 호출 전에 차단됩니다.
+
+## Bucket과 Endpoint 오구성
+
+BE QA 설정은 다음 값으로 고정합니다.
+
+```text
+endpoint = https://kr.object.ncloudstorage.com
+bucket   = adp-qa-data-artifacts
+```
+
+Caller 요청은 endpoint나 bucket을 받지 않습니다. Terraform State bucket 또는 다른 bucket이 설정되면
+애플리케이션은 NCP client를 사용하지 않고 `DIGITAL_ASSET_ARTIFACT_STORE_UNAVAILABLE`로 실패합니다.
+
+## 원격 실패가 Lifecycle 중간 상태를 남기는 문제
+
+NCP 조회와 P0-5 검증은 Lifecycle 생성보다 먼저 완료되어야 합니다.
+
+```text
+Object missing / timeout / size overflow / digest mismatch
+→ ingest 실패
+→ lifecycle_artifact 0건
+→ lifecycle_transition_event 0건
+→ digital_asset_artifact_ingestion 0건
+```
+
+원격 조회 전에 `DRAFT`를 만들면 재시도 때 orphan state가 누적되므로 금지합니다.
+
+## 크기 제한
+
+BE는 전체 Object를 무제한으로 메모리에 적재하지 않습니다. Manifest는 1 MiB, 개별 Artifact는 4 MiB를
+상한으로 두고 `maxBytes + 1` 범위만 요청합니다. 초과 응답은
+`DIGITAL_ASSET_ARTIFACT_SIZE_LIMIT_EXCEEDED`로 종료합니다.
+
+## 실제 E2E 실행
+
+일반 테스트는 외부 NCP를 호출하지 않습니다. 실제 검증은 격리된 PostgreSQL과 명시적 확인 변수를 사용합니다.
+
+```bash
+cd ADP-BE
+ADP_NCP_ARTIFACT_INGEST_CONFIRM=YES \
+NCP_ENV=../ADP-Infra/.env.terraform.local \
+make ncp-artifact-ingest-e2e
+```
+
+하네스는 DA의 committed secret-free ingest reference를 읽고, 실제 NCP Object를 BE API로 수용한 뒤
+`CANDIDATE`, digest, manifest reference와 DB 단일 row를 검증합니다. 성공 증적은
+`ADP-BE/build/ncp-artifact-ingest-e2e/evidence.json`에 생성되며 Credential 값은 포함하지 않습니다.
+
+2026-09-08 최초 연결에서는 DA `main` 게시 Bundle을 대상으로 실제 NCP read부터 BE Lifecycle
+`CANDIDATE` 저장까지 통과했습니다.
+
+### E2E는 통과했지만 Evidence 생성만 실패하는 경우
+
+초기 하네스는 호스트 Python의 `datetime.UTC`를 사용해 Python 3.10 이하에서 Evidence 생성만 실패했습니다.
+Gradle 테스트의 `BUILD SUCCESSFUL`과 하네스 종료 코드를 분리해 확인해야 하며, 현재는
+`datetime.timezone.utc`를 사용해 Python 3.9 이상에서 동일한 UTC Evidence를 생성합니다. 외부 ingest가
+성공했더라도 Evidence 파일 생성에 실패하면 전체 하네스는 성공으로 판정하지 않습니다.
+
+## Reason Code 기준
+
+| Reason Code | 확인 순서 |
+|---|---|
+| `DIGITAL_ASSET_ARTIFACT_REFERENCE_INVALID` | prefix, path 정규화, content-addressed 파일명 |
+| `DIGITAL_ASSET_ARTIFACT_OBJECT_NOT_FOUND` | DA publish 완료 여부와 reference Git SHA |
+| `DIGITAL_ASSET_ARTIFACT_SIZE_LIMIT_EXCEEDED` | Manifest/Artifact byte size |
+| `DIGITAL_ASSET_ARTIFACT_STORE_UNAVAILABLE` | Credential 존재, 고정 endpoint/bucket, NCP 연결 상태 |
+| `DIGITAL_ASSET_ARTIFACT_DIGEST_MISMATCH` | expected/content/file digest 종류와 실제 bytes |
+| `DIGITAL_ASSET_ARTIFACT_SCHEMA_INVALID` | BE-owned Schema와 UTF-8 JSON 형식 |
+
+예외 메시지나 SDK 원문에는 Provider 세부정보가 포함될 수 있으므로 외부 응답과 발표자료에는 Reason Code만
+사용합니다.
